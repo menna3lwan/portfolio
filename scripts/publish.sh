@@ -10,7 +10,9 @@ source=$(git rev-parse --short HEAD)
 work=$(mktemp -d)/pages
 
 git fetch origin gh-pages
-git worktree add --detach "$work" origin/gh-pages
+# FETCH_HEAD: a single-branch clone, as in CI, has no origin/gh-pages.
+git worktree add --detach "$work" FETCH_HEAD
+trap 'git worktree remove --force "$work"' EXIT
 (
   cd "$work"
   git rm -rq --ignore-unmatch .
@@ -20,4 +22,3 @@ git worktree add --detach "$work" origin/gh-pages
   git diff --cached --quiet || git commit -qm "Publish $source"
   git push origin HEAD:gh-pages
 )
-git worktree remove --force "$work"
