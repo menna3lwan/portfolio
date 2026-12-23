@@ -8,6 +8,7 @@ import 'package:menna_portfolio/app/portfolio_app.dart';
 import 'package:menna_portfolio/app/settings.dart';
 import 'package:menna_portfolio/content/portfolio_content.dart';
 import 'package:menna_portfolio/features/hero/offline_demo_controller.dart';
+import 'package:menna_portfolio/features/splash/timeline.dart';
 import 'package:menna_portfolio/features/work/project_search.dart';
 import 'package:menna_portfolio/features/work/work_section.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -56,6 +57,42 @@ Future<void> _tap(WidgetTester tester, Finder finder) async {
 void main() {
   setUpAll(_loadFonts);
   setUp(() => SharedPreferences.setMockInitialValues({}));
+
+  group('splash', () {
+    testWidgets('covers the page, then lifts and reports once', (tester) async {
+      var done = 0;
+      await tester.pumpWidget(
+        PortfolioApp(
+          settings: AppSettings(),
+          showSplash: true,
+          onSplashDone: () => done++,
+        ),
+      );
+      expect(find.text('LOADING'), findsOneWidget);
+      // The five panels hide the whole page.
+      final panels = find.byKey(const Key('panel'));
+      expect(panels, findsNWidgets(5));
+      for (var i = 0; i < 5; i++) {
+        expect(tester.getSize(panels.at(i)).height, 600);
+      }
+      // Every phase of the animation has to paint without throwing.
+      for (var frame = 0; frame < 56; frame++) {
+        await tester.pump(const Duration(milliseconds: 100));
+        expect(tester.takeException(), isNull);
+      }
+      await tester.pumpAndSettle();
+      expect(find.text('LOADING'), findsNothing);
+      expect(done, 1);
+    });
+
+    test('the curves start at 0 and end where they should', () {
+      for (final curve in [writeCurve, ruleCurve, meetCurve]) {
+        expect(step(0, 0, 1, curve), moreOrLessEquals(0, epsilon: 0.01));
+        expect(step(1, 0, 1, curve), moreOrLessEquals(1, epsilon: 0.01));
+      }
+      expect(step(1, 0, 1, giveCurve), moreOrLessEquals(0, epsilon: 0.01));
+    });
+  });
 
   group('offline demo', () {
     testWidgets('queues while offline, then syncs one at a time', (

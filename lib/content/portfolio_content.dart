@@ -3,6 +3,7 @@
 import 'models.dart';
 
 abstract final class Ui {
+  static const loading = Tx('Loading', 'جارٍ التحميل');
   static const work = Tx('Work', 'المشاريع');
   static const experience = Tx('Experience', 'الخبرة');
   static const openSource = Tx('Open source', 'المصدر المفتوح');
