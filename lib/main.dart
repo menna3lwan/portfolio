@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'app/portfolio_app.dart';
 import 'app/settings.dart';
+import 'features/splash/splash_session.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -10,5 +11,11 @@ Future<void> main() async {
   // (and crawlers) can read.
   SemanticsBinding.instance.ensureSemantics();
   final settings = await AppSettings.load();
-  runApp(PortfolioApp(settings: settings));
+  runApp(
+    PortfolioApp(
+      settings: settings,
+      showSplash: shouldShowSplash(),
+      onSplashDone: markSplashSeen,
+    ),
+  );
 }
