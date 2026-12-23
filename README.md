@@ -8,7 +8,8 @@ flutter build web --release --no-web-resources-cdn --base-href /portfolio/
 ```
 
 Every push to `main` is checked and published to <https://menna3lwan.github.io/portfolio/>
-by `.github/workflows/deploy.yml`; pull requests run the same checks without publishing.
+by `.github/workflows/deploy.yml` (it commits the build to the `gh-pages` branch). If
+Actions is unavailable, run `sh scripts/publish.sh build/web` after building; pull requests run the same checks without publishing.
 `--base-href` must match that path.
 
 ## Layout
