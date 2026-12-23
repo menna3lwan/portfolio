@@ -7,6 +7,7 @@ import '../../widgets/buttons.dart';
 import '../../widgets/hand.dart';
 import '../../widgets/layout.dart';
 import '../../widgets/paper.dart';
+import '../../widgets/sketch.dart';
 import '../work/project_search.dart';
 
 class NowSection extends StatelessWidget {
@@ -154,6 +155,11 @@ class ExperienceSection extends StatelessWidget {
       for (final item in journey)
         if (experienceMatches(item, query, context.language)) item,
     ];
+    // The newest half first, then the rest beside it.
+    final split =
+        visible.length > 1 &&
+        MediaQuery.sizeOf(context).width >= Breakpoints.roomy;
+    final half = split ? (visible.length / 2).ceil() : visible.length;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -164,25 +170,30 @@ class ExperienceSection extends StatelessWidget {
         ),
         const SizedBox(height: 28),
         if (visible.isNotEmpty)
-          PaperCard(
-            padding: EdgeInsets.zero,
-            child: Column(
-              children: [
-                for (final (index, item) in visible.indexed) ...[
-                  if (index > 0)
-                    Divider(
-                      height: 1.5,
-                      thickness: 1.5,
-                      color: context.palette.border,
-                    ),
-                  _ExperienceRow(key: ValueKey(item), item: item),
-                ],
-              ],
-            ),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            spacing: 24,
+            children: [
+              Expanded(child: _rows(context, visible.take(half))),
+              if (split) Expanded(child: _rows(context, visible.skip(half))),
+            ],
           ),
       ],
     );
   }
+
+  Widget _rows(BuildContext context, Iterable<Experience> items) => PaperCard(
+    padding: EdgeInsets.zero,
+    child: Column(
+      children: [
+        for (final (index, item) in items.indexed) ...[
+          if (index > 0)
+            Divider(height: 1.5, thickness: 1.5, color: context.palette.border),
+          _ExperienceRow(key: GlobalObjectKey(item), item: item),
+        ],
+      ],
+    ),
+  );
 }
 
 class _ExperienceRow extends StatefulWidget {
@@ -280,8 +291,8 @@ class OpenSourceSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.palette;
     final width = MediaQuery.sizeOf(context).width;
+    final columns = width >= Breakpoints.roomy ? 3 : 1;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -292,46 +303,77 @@ class OpenSourceSection extends StatelessWidget {
         ),
         const SizedBox(height: 28),
         Columns(
-          columns: width >= Breakpoints.split ? 3 : 1,
-          gap: 20,
+          columns: columns,
+          gap: 24,
           children: [
-            for (final (index, pr) in pullRequests.indexed)
+            for (final (index, fix) in pullRequests.indexed)
               Transform.rotate(
-                angle: index == 1 ? 0.018 : -0.014,
-                child: PaperCard(
-                  padding: const EdgeInsets.all(24),
-                  radius: 4,
-                  borderColor: palette.ink,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        pr.repository,
-                        textDirection: TextDirection.ltr,
-                        style: context.text(19, weight: FontWeight.w700),
-                      ),
-                      const SizedBox(height: 12),
-                      Text(
-                        context.tr(pr.summary),
-                        style: context.text(16, color: palette.body),
-                      ),
-                      const SizedBox(height: 12),
-                      Text(
-                        'pull request #${pr.number}',
-                        textDirection: TextDirection.ltr,
-                        style: context.hand(24),
-                      ),
-                      LinkText(
-                        label: context.tr(Ui.viewOnGitHub),
-                        onPressed: () => openLink(context, pr.url),
-                      ),
-                    ],
-                  ),
+                angle: columns == 1 ? 0 : (index == 1 ? 0.01 : -0.008),
+                child: _Fix(
+                  fix,
+                  sideBySide: columns == 1 && width >= Breakpoints.split,
                 ),
               ),
           ],
         ),
       ],
+    );
+  }
+}
+
+class _Fix extends StatelessWidget {
+  const _Fix(this.fix, {required this.sideBySide});
+
+  final PullRequest fix;
+  final bool sideBySide;
+
+  @override
+  Widget build(BuildContext context) {
+    final palette = context.palette;
+    final sketch = Sketch(fix.scene);
+    final story = Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          fix.repository,
+          textDirection: TextDirection.ltr,
+          style: context.hand(24, height: 1, latin: true),
+        ),
+        const SizedBox(height: 6),
+        Text(
+          context.tr(fix.title),
+          style: context.text(19, weight: FontWeight.w700, height: 1.35),
+        ),
+        const SizedBox(height: 8),
+        Text(
+          context.tr(fix.summary),
+          style: context.text(15, color: palette.body),
+        ),
+        const SizedBox(height: 8),
+        LinkText(
+          label: 'Pull request #${fix.number}',
+          onPressed: () => openLink(context, fix.url),
+        ),
+      ],
+    );
+    return PaperCard(
+      padding: EdgeInsets.all(isCompact(context) ? 18 : 22),
+      radius: 4,
+      borderColor: palette.ink,
+      child: sideBySide
+          ? Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              spacing: 28,
+              children: [
+                Expanded(flex: 45, child: story),
+                Expanded(flex: 55, child: sketch),
+              ],
+            )
+          : Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              spacing: 18,
+              children: [sketch, story],
+            ),
     );
   }
 }
@@ -500,6 +542,8 @@ class ContactSection extends StatelessWidget {
     );
     return Column(
       children: [
+        const _Letter(),
+        const SizedBox(height: 8),
         const SectionHead(
           kicker: Ui.sayHello,
           title: Ui.contactTitle,
@@ -541,6 +585,36 @@ class ContactSection extends StatelessWidget {
           ],
         ),
       ],
+    );
+  }
+}
+
+/// An envelope that opens on a letter somebody has started to write.
+class _Letter extends StatelessWidget {
+  const _Letter();
+
+  @override
+  Widget build(BuildContext context) {
+    final label = context.tr(Ui.writeToMe);
+    return Tooltip(
+      message: label,
+      excludeFromSemantics: true,
+      child: Semantics(
+        link: true,
+        label: label,
+        child: InkWell(
+          key: const Key('letter'),
+          onTap: () => openLink(context, 'mailto:${Links.email}'),
+          borderRadius: BorderRadius.circular(12),
+          child: SizedBox(
+            width: 300,
+            child: PlayingDrawing(
+              'letter',
+              playing: !MediaQuery.disableAnimationsOf(context),
+            ),
+          ),
+        ),
+      ),
     );
   }
 }

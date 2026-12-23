@@ -12,6 +12,8 @@ ThemeData buildTheme(Brightness brightness, String language) {
     fontFamily: family,
     fontFamilyFallback: [arabic ? 'Atkinson' : 'Plex'],
     scaffoldBackgroundColor: palette.page,
+    // Desktop browsers would get lower buttons than the design asks for.
+    visualDensity: VisualDensity.standard,
     colorScheme: ColorScheme.fromSeed(
       seedColor: palette.accent,
       brightness: brightness,
@@ -25,6 +27,10 @@ ThemeData buildTheme(Brightness brightness, String language) {
     ),
   );
 }
+
+final _arabicLetter = RegExp('[\u0600-\u06ff]');
+
+bool hasArabic(String text) => text.contains(_arabicLetter);
 
 extension ThemeContext on BuildContext {
   Palette get palette => Theme.of(this).extension<Palette>()!;
@@ -56,14 +62,20 @@ extension ThemeContext on BuildContext {
     );
   }
 
-  /// Handwriting.
-  TextStyle hand(double size, {Color? color, double height = 1.15}) {
+  /// Handwriting. Words that are [latin] in both languages keep the Latin hand.
+  TextStyle hand(
+    double size, {
+    Color? color,
+    double height = 1.15,
+    bool latin = false,
+  }) {
+    final arabic = isArabic && !latin;
     return TextStyle(
-      fontFamily: isArabic ? 'Ruqaa' : 'Pen',
+      fontFamily: arabic ? 'Ruqaa' : 'Pen',
       fontFamilyFallback: const ['Pen', 'Ruqaa', 'Atkinson'],
-      fontSize: isArabic ? size * 0.82 : size,
+      fontSize: arabic ? size * 0.82 : size,
       color: color ?? palette.accent,
-      height: isArabic ? height + 0.25 : height,
+      height: arabic ? height + 0.25 : height,
     );
   }
 }

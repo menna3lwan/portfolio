@@ -27,16 +27,24 @@ class Splash extends StatefulWidget {
 }
 
 class _SplashState extends State<Splash> with SingleTickerProviderStateMixin {
+  /// When the panels start to lift.
+  static const _liftAt = 4.3;
+
   late final _controller = AnimationController(
     vsync: this,
     duration: Duration(milliseconds: (splashSeconds * 1000).round()),
     animationBehavior: AnimationBehavior.preserve,
   );
+  bool _lifting = false;
   bool _done = false;
 
   @override
   void initState() {
     super.initState();
+    _controller.addListener(() {
+      if (_lifting || _controller.value * splashSeconds < _liftAt) return;
+      setState(() => _lifting = true);
+    });
     _controller.forward().whenComplete(() {
       setState(() => _done = true);
       widget.onDone?.call();
@@ -54,7 +62,8 @@ class _SplashState extends State<Splash> with SingleTickerProviderStateMixin {
     return Stack(
       fit: StackFit.expand,
       children: [
-        widget.child,
+        // Nothing moves on the page before it can be seen.
+        TickerMode(enabled: _lifting, child: widget.child),
         if (!_done)
           AbsorbPointer(
             child: ExcludeSemantics(
@@ -89,7 +98,7 @@ class _SplashState extends State<Splash> with SingleTickerProviderStateMixin {
                 child: FractionalTranslation(
                   translation: Offset(
                     0,
-                    -step(now, 4.3 + i * 0.055, 1.05, Curves.easeInOutExpo),
+                    -step(now, _liftAt + i * 0.055, 1.05, Curves.easeInOutExpo),
                   ),
                   // A hair wider than its slot, so no seam shows between two.
                   child: Transform.scale(

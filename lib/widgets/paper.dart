@@ -1,5 +1,3 @@
-import 'dart:math' as math;
-
 import 'package:material_ui/material_ui.dart';
 
 import '../theme/app_theme.dart';
@@ -35,7 +33,7 @@ class _RulePainter extends CustomPainter {
     }
     final start = size.width < Breakpoints.compact
         ? 16.0
-        : math.max(14.0, (size.width - Breakpoints.content) / 2 - 48);
+        : pageGutter(size.width) - 48;
     final x = direction == TextDirection.ltr ? start : size.width - start - 2;
     canvas.drawRect(
       Rect.fromLTWH(x, 0, 2, size.height),

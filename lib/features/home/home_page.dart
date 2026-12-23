@@ -7,9 +7,9 @@ import '../../theme/app_theme.dart';
 import '../../widgets/buttons.dart';
 import '../../widgets/layout.dart';
 import '../../widgets/paper.dart';
+import '../cases/cases_section.dart';
 import '../cv/cv_dialog.dart';
 import '../hero/hero_section.dart';
-import '../notes/sticky_wall.dart';
 import '../sections/sections.dart';
 import '../work/work_section.dart';
 import 'header.dart';
@@ -157,14 +157,20 @@ class _HomePageState extends State<HomePage> {
                             ),
                           ),
                           section(const NowSection()),
-                          section(const PrinciplesSection()),
-                          section(const StickyWall()),
                           section(
                             _Searched(
                               controller: _search,
                               builder: (query) => WorkSection(query: query),
                             ),
                             anchor: Section.work,
+                          ),
+                          section(const PrinciplesSection()),
+                          section(
+                            _Searched(
+                              controller: _search,
+                              builder: (query) => CasesSection(query: query),
+                            ),
+                            anchor: Section.cases,
                           ),
                           section(
                             _Searched(

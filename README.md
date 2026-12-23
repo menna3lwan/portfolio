@@ -22,6 +22,21 @@ Actions is unavailable, run `sh scripts/publish.sh build/web` after building; pu
 | `lib/features/` | One folder per part of the page. |
 | `lib/app/` | App root and the visitor's theme and language choice. |
 
+## Shared with the GitHub profile
+
+The site and the README of [menna3lwan/menna3lwan](https://github.com/menna3lwan/menna3lwan)
+show the same questions, project stories and pull requests. The text is written in both
+places, so change both. The pictures are made there and copied here:
+
+- `assets/drawings.json`: run `python3 scripts/drawings.py <checkout of that repository>`,
+  then translate new words in `lib/content/drawing_words.dart`.
+- `assets/images/work-*.webp`: copy the same files from its `assets/`.
+
+Its scripts read the fonts, `xper.webp`, `hen.webp` and `mentorx.webp` from `assets/`, so
+keep those.
+
+## Files
+
 To update the CV, replace `assets/files/Menna-Elwan-CV.pdf`, its copy
 `web/Menna-Elwan-CV.pdf` (the old public link) and its page render `assets/images/cv.png`.
 

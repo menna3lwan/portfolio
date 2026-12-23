@@ -9,6 +9,7 @@ import '../../widgets/layout.dart';
 /// Page sections reachable from the header.
 enum Section {
   work(Ui.work),
+  cases(Ui.cases),
   experience(Ui.experience),
   openSource(Ui.openSource),
   skills(Ui.skills),
@@ -19,7 +20,7 @@ enum Section {
   final Tx label;
 
   /// Contact has its own button rather than a nav link.
-  static const inNav = [work, experience, openSource, skills, about];
+  static const inNav = [work, cases, experience, openSource, skills, about];
 }
 
 class SiteHeader extends StatefulWidget {
@@ -71,7 +72,7 @@ class _SiteHeaderState extends State<SiteHeader> {
         children: [
           Padding(
             padding: EdgeInsets.symmetric(
-              horizontal: compact ? 12 : ((width - 1120) / 2).clamp(24, 400),
+              horizontal: compact ? 12 : pageGutter(width),
               vertical: 15,
             ),
             child: Row(
@@ -161,7 +162,11 @@ class _SiteHeaderState extends State<SiteHeader> {
           filled: true,
           fillColor: palette.card,
           isDense: true,
-          contentPadding: const EdgeInsets.symmetric(horizontal: 10),
+          // Fills the 40 pixels around a line of text.
+          contentPadding: const EdgeInsets.symmetric(
+            horizontal: 10,
+            vertical: 8,
+          ),
           enabledBorder: border(palette.border),
           focusedBorder: border(palette.accent),
         ),
@@ -231,6 +236,8 @@ class _Logo extends StatelessWidget {
             children: [
               Image.asset(
                 'assets/images/${dark ? 'logo_dark' : 'logo'}.webp',
+                // Its place is kept while it loads.
+                width: 28,
                 height: 30,
                 filterQuality: FilterQuality.medium,
               ),
