@@ -21,9 +21,19 @@
     body { margin: 0; background: #fffdfb; color: #c4360b; font: 18px system-ui, sans-serif; }
     @media (prefers-color-scheme: dark) { body { background: #101010; color: #ff7048; } }
     #loading { position: fixed; inset: 0; display: grid; place-items: center; }
+    /* Matches the splash, so the first visit does not flash a light page. */
+    html.splash body { background: #111111; color: #7f7f7f; }
   </style>
 </head>
 <body>
+  <script>
+    try {
+      if (!sessionStorage.getItem('site-visited') &&
+          !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('splash');
+      }
+    } catch (_) {}
+  </script>
   <div id="loading">Loading…</div>
   <noscript>This portfolio needs JavaScript. Email menna3lwan@gmail.com or see github.com/menna3lwan.</noscript>
   <script>
