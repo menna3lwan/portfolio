@@ -1,0 +1,35 @@
+{
+  "name": "Menna Elwan · Software Engineer",
+  "short_name": "Menna Elwan",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#fffdfb",
+  "theme_color": "#c4360b",
+  "description": "Menna Elwan, software engineer building cross-platform apps with Flutter: offline-first mobile work, selected projects, experience and open-source contributions.",
+  "orientation": "any",
+  "prefer_related_applications": false,
+  "icons": [
+    {
+      "src": "icons/Icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/Icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/Icon-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icons/Icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
