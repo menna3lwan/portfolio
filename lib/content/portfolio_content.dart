@@ -5,6 +5,7 @@ import 'models.dart';
 abstract final class Ui {
   static const loading = Tx('Loading', 'جارٍ التحميل');
   static const work = Tx('Work', 'المشاريع');
+  static const cases = Tx('What if', 'ماذا لو');
   static const experience = Tx('Experience', 'الخبرة');
   static const openSource = Tx('Open source', 'المصدر المفتوح');
   static const skills = Tx('Skills', 'المهارات');
@@ -19,21 +20,15 @@ abstract final class Ui {
     'Menna Elwan · software engineer',
     'منة علوان · مهندسة برمجيات',
   );
-  static const headStart = Tx(
-    'I build Flutter apps that',
-    'أبني تطبيقات Flutter',
-  );
-  static const headMark = Tx('keep working', 'تظل تعمل');
-  static const headEnd = Tx(
-    'when the network doesn’t.',
-    'حتى حين تنقطع الشبكة.',
-  );
+
+  /// Line by line, with the words to highlight in brackets.
+  static const headline = [
+    Tx('[Limited] edition.', 'إصدار [محدود].'),
+    Tx('[Unlimited] updates.', 'تحديثات [بلا حدود].'),
+  ];
+  static const edition = Tx('EDITION 1 OF 1', 'إصدار 1 من 1');
   static const seeWork = Tx('See my work', 'شاهد مشاريعي');
   static const readCv = Tx('Read my CV', 'اقرأ سيرتي الذاتية');
-  static const statsNote = Tx(
-    '*Two in training and internships, two in professional work.',
-    '*سنتان في التدريب وسنتان في العمل المهني.',
-  );
   static const classOf = Tx('class of 2026', 'دفعة 2026');
   static const pullPlug = Tx('psst… pull the plug!', 'جرّب اقطع النت!');
   static const tryOffline = Tx('Try offline mode', 'جرّب وضع عدم الاتصال');
@@ -50,13 +45,22 @@ abstract final class Ui {
   );
   static const rulesKicker = Tx('my little rules', 'قواعدي الصغيرة');
   static const howTitle = Tx('How I work', 'كيف أعمل');
-  static const notesKicker = Tx('stuck on my wall', 'على الحيطة عندي');
-  static const notesTitle = Tx('Sticky notes', 'ستيكي نوتس');
-  static const notesHint = Tx(
-    'tap to flip, drag to move',
-    'اضغط لتقلبها واسحبها لتحركها',
+  static const casesKicker = Tx('stuck on my wall', 'على الحائط عندي');
+  static const casesTitle = Tx('What happens when…', 'ماذا يحدث حين…');
+  static const casesSub = Tx(
+    'Twelve things every product runs into sooner or later. Tap one for the tempting fix, the one I’d pick, and what it costs.',
+    'اثنا عشر موقفًا يمر بها كل منتج عاجلًا أو آجلًا. اضغط على ورقة لترى الحل المُغري، والحل الذي أختاره، وثمنه.',
+  );
+  static const casesHint = Tx(
+    'tap to open, drag to move',
+    'اضغط لتفتحها واسحبها لتحركها',
   );
   static const tidy = Tx('Tidy up', 'رتّبها');
+  static const tempting = Tx('tempting', 'المُغري');
+  static const pick = Tx('my pick', 'ما أختاره');
+  static const price = Tx('the price', 'الثمن');
+  static const pause = Tx('Pause', 'إيقاف مؤقت');
+  static const play = Tx('Play', 'تشغيل');
   static const workKicker = Tx('the fun part', 'الجزء الممتع');
   static const workTitle = Tx('Selected work', 'مشاريع مختارة');
   static const workSub = Tx(
@@ -67,7 +71,10 @@ abstract final class Ui {
   static const readIt = Tx('Read it', 'اقرأ المزيد');
   static const close = Tx('Close', 'إغلاق');
   static const challenge = Tx('The challenge', 'التحدي');
-  static const viewCode = Tx('View code on GitHub', 'الكود على GitHub');
+  static const readCode = Tx(
+    'Read the code on GitHub',
+    'اقرأ الكود على GitHub',
+  );
   static const noMatch = Tx(
     'No project matches that search.',
     'لا يوجد مشروع يطابق البحث.',
@@ -80,10 +87,9 @@ abstract final class Ui {
   );
   static const ossKicker = Tx('giving back', 'ردّ الجميل');
   static const ossSub = Tx(
-    'Three pull requests sent upstream to Flutter projects.',
-    'ثلاثة طلبات دمج أُرسلت إلى مشاريع Flutter.',
+    'Three fixes I sent upstream. All three pull requests are still open.',
+    'ثلاثة إصلاحات أرسلتها إلى مشاريعها الأصلية. طلبات الدمج الثلاثة ما زالت مفتوحة.',
   );
-  static const viewOnGitHub = Tx('View on GitHub', 'شاهده على GitHub');
   static const skillsKicker = Tx('my toolbox', 'صندوق أدواتي');
   static const sayHello = Tx('say hello', 'قل مرحبًا');
   static const contactTitle = Tx(
@@ -94,6 +100,7 @@ abstract final class Ui {
     'Tell me about it. I reply by email.',
     'احكِ لي عنه، وأرد بالبريد.',
   );
+  static const writeToMe = Tx('Write me a letter', 'اكتب لي رسالة');
   static const copy = Tx('Copy', 'نسخ');
   static const copied = Tx('Email copied', 'تم نسخ البريد');
   static const zoomIn = Tx('Zoom in', 'تكبير');
@@ -103,15 +110,15 @@ abstract final class Ui {
 }
 
 const stats = <Stat>[
-  Stat('4', Tx('years of Flutter & Dart*', 'سنوات Flutter وDart*')),
+  Stat('4', Tx('years of Flutter & Dart', 'سنوات Flutter وDart')),
   Stat('2', Tx('apps on the stores', 'تطبيقان على المتاجر')),
   Stat('1,500+', Tx('customers sharing them', 'عميل يستخدمهما')),
   Stat('3', Tx('open-source pull requests', 'طلبات دمج مفتوحة المصدر')),
 ];
 
 const summary = Tx(
-  'Software engineer with four years of Flutter and Dart, building cross-platform apps for iOS and Android. At XPER I built the Offline Mode module and published two apps to Google Play and the App Store for the same 1,500+ customers. I also contribute to open-source Flutter projects.',
-  'مهندسة برمجيات بخبرة أربع سنوات في Flutter وDart، أبني تطبيقات متعددة المنصات لنظامي iOS وAndroid. في XPER بنيت وحدة العمل دون اتصال، ونشرت تطبيقين على Google Play وApp Store لنفس العملاء وعددهم أكثر من 1,500. وأساهم في مشاريع Flutter مفتوحة المصدر.',
+  'I’m a software engineer with four years of Flutter and Dart: two in training and internships, two in professional work. At XPER I built the Offline Mode of an ERP and published two linked apps that share 1,500+ customers: [Xper Stock](${Links.xperStock}) on Google Play and [Xper Data](${Links.xperData}) on the App Store.',
+  'مهندسة برمجيات بخبرة أربع سنوات في Flutter وDart: سنتان في التدريب وسنتان في العمل المهني. في XPER بنيت وضع العمل دون اتصال لنظام ERP، ونشرت تطبيقين مترابطين يستخدمهما أكثر من 1,500 عميل: [Xper Stock](${Links.xperStock}) على Google Play و[Xper Data](${Links.xperData}) على App Store.',
 );
 
 const currentRoles = <CurrentRole>[
@@ -180,51 +187,6 @@ const principles = <Principle>[
   ),
 ];
 
-const stickyNotes = <StickyNote>[
-  StickyNote(
-    Tx('Offline?', 'من غير نت؟'),
-    Tx(
-      'Saved locally, queued, then replayed. Each operation carries a UUID.',
-      'تتحفظ محليًا في طابور ثم تُعاد، ولكل عملية UUID.',
-    ),
-  ),
-  StickyNote(
-    Tx('Big data grids?', 'جداول ضخمة؟'),
-    Tx(
-      'Editable PlutoGrid: inline editing, keyboard focus and RTL.',
-      'PlutoGrid قابلة للتعديل: تحرير مباشر وتنقّل بالكيبورد وRTL.',
-    ),
-  ),
-  StickyNote(
-    Tx('Token expired?', 'الرمز انتهى؟'),
-    Tx(
-      'Every request waits on one refresh, then replays.',
-      'كل الطلبات تنتظر تحديثًا واحدًا ثم تُعاد.',
-    ),
-  ),
-  StickyNote(
-    Tx('Licence not approved?', 'رخصة غير معتمدة؟'),
-    Tx(
-      'The router keeps the doctor on the pending screen.',
-      'المُوجِّه يُبقي الطبيبة على شاشة الانتظار.',
-    ),
-  ),
-  StickyNote(
-    Tx('7th nationwide!', 'السابعة على الجمهورية!'),
-    Tx(
-      'DEPI, mobile development track, 2024.',
-      'مبادرة رواد مصر الرقمية، مسار الموبايل، 2024.',
-    ),
-  ),
-  StickyNote(
-    Tx('I teach too', 'وبدرّس كمان'),
-    Tx(
-      'Python fundamentals, live online, at Almentor.',
-      'أساسيات Python في جلسات مباشرة على Almentor.',
-    ),
-  ),
-];
-
 const filters = <ProjectFilter>[
   ProjectFilter(null, Tx('All', 'الكل')),
   ProjectFilter(ProjectKind.professional, Tx('Professional', 'مهني')),
@@ -249,8 +211,15 @@ const projects = <Project>[
       'بنيت جداول PlutoGrid قابلة للتعديل، ودمجت مدفوعات Paymob مع تتبّع حالة المعاملة والتعافي من الأخطاء، وFirebase Auth وCloud Messaging.',
     ),
     challenge: Tx(
-      'Operations had to keep working without a connection and never be applied twice. They persist locally, queue, and replay with retry, each carrying a UUID.',
-      'يجب أن تستمر العمليات دون اتصال وألا تُنفَّذ مرتين. تُحفظ محليًا في طابور وتُعاد مع المحاولة، ولكلٍّ منها UUID.',
+      'Operations had to keep working without a connection and never be applied twice. They persist locally, queue, and replay with retry, each carrying a UUID. Payments get cut off too, so the state of every Paymob transaction is tracked and the app knows where an interrupted one stopped.',
+      'يجب أن تستمر العمليات دون اتصال وألا تُنفَّذ مرتين. تُحفظ محليًا في طابور وتُعاد مع تكرار المحاولة، ولكلٍّ منها UUID. والمدفوعات تنقطع أيضًا، لذلك تُتتبَّع حالة كل معاملة Paymob ويعرف التطبيق أين توقفت المعاملة المنقطعة.',
+    ),
+    scene: Scene(
+      'payment',
+      Tx(
+        'A payment is cut off after pending. The app reads that state, resumes from it and reaches paid.',
+        'تنقطع عملية دفع بعد حالة الانتظار. يقرأ التطبيق تلك الحالة ويستأنف منها حتى يتم الدفع.',
+      ),
     ),
     stack: [
       'Flutter',
@@ -259,6 +228,16 @@ const projects = <Project>[
       'Sembast',
       'PlutoGrid',
       'Paymob',
+    ],
+    links: [
+      (
+        Tx('Xper Stock on Google Play', 'Xper Stock على Google Play'),
+        Links.xperStock,
+      ),
+      (
+        Tx('Xper Data on the App Store', 'Xper Data على App Store'),
+        Links.xperData,
+      ),
     ],
   ),
   Project(
@@ -282,8 +261,15 @@ const projects = <Project>[
       'بنيت التطبيقين من البداية إلى النهاية على طبقة خدمات .NET الخاصة بالعميل.',
     ),
     challenge: Tx(
-      'A doctor whose licence isn’t reviewed must never reach the dashboard. The rule lives in the router, so there is no path around it.',
-      'الطبيبة التي لم تُراجَع رخصتها لا تصل إلى اللوحة أبدًا. القاعدة في المُوجِّه فلا طريق للالتفاف.',
+      'A doctor stays on the pending screen until the license is approved. That rule lives in the router, so no route leads around it.',
+      'تبقى الطبيبة على شاشة الانتظار حتى تُعتمد رخصتها. القاعدة في المُوجِّه نفسه، فلا طريق للالتفاف حولها.',
+    ),
+    scene: Scene(
+      'guard',
+      Tx(
+        'The router sends a doctor to the pending screen twice. Once her license is approved, the same route lets her in.',
+        'يرسل المُوجِّه الطبيبة إلى شاشة الانتظار مرتين. وحين تُعتمد رخصتها يُدخلها المسار نفسه.',
+      ),
     ),
     stack: [
       'Flutter',
@@ -304,16 +290,23 @@ const projects = <Project>[
     image: 'flower',
     kinds: {ProjectKind.training, ProjectKind.team},
     description: Tx(
-      'A customer client on a .NET microservices backend: OTP auth, paginated catalogue, cart and checkout, Stripe payments, map-based addresses and order tracking, in Arabic and English with RTL.',
-      'تطبيق العميل على خدمات مصغّرة بـ .NET: دخول بـ OTP وكتالوج مقسّم وسلة ودفع بـ Stripe وعناوين على الخريطة وتتبّع الطلب، بالعربية والإنجليزية مع RTL.',
+      'The customer’s side of a flower delivery service: OTP sign-in, paginated catalog, cart and checkout, Stripe payments, map-based addresses and order tracking on a .NET microservices backend, in Arabic and English with RTL.',
+      'جهة العميل في خدمة توصيل زهور: دخول بـ OTP وكتالوج مقسّم وسلة ودفع بـ Stripe وعناوين على الخريطة وتتبّع الطلب، على خدمات مصغّرة بـ .NET، بالعربية والإنجليزية مع RTL.',
     ),
     myPart: Tx(
       'Began as a team project in Elevate’s programme where I worked on the Flutter client. I now maintain it independently.',
       'بدأ كمشروع فريق ضمن برنامج Elevate وعملت فيه على تطبيق Flutter، وأصونه الآن بمفردي.',
     ),
     challenge: Tx(
-      'When a token expires, every request fails at once. Concurrent requests wait on a single refresh, then replay.',
-      'حين ينتهي الرمز تفشل كل الطلبات معًا، فتنتظر تحديثًا واحدًا ثم تُعاد.',
+      'When the login token expires, one refresh runs while the other requests wait, then they all replay with the new token: [TokenRefreshCoordinator](${Links.flowerApp}/blob/main/lib/core/network/token_refresh_coordinator.dart) and [its tests](${Links.flowerApp}/blob/main/test/core/network/token_refresh_coordinator_test.dart).',
+      'حين ينتهي رمز الدخول يعمل تحديث واحد وتنتظر بقية الطلبات، ثم تُعاد كلها بالرمز الجديد: [TokenRefreshCoordinator](${Links.flowerApp}/blob/main/lib/core/network/token_refresh_coordinator.dart) و[اختباراته](${Links.flowerApp}/blob/main/test/core/network/token_refresh_coordinator_test.dart).',
+    ),
+    scene: Scene(
+      'refresh',
+      Tx(
+        'Three requests are refused, one refreshes the token while the others wait, then all three are sent again and succeed.',
+        'تُرفض ثلاثة طلبات، فيحدّث واحد منها الرمز وينتظر الآخران، ثم تُرسل الثلاثة من جديد وتنجح.',
+      ),
     ),
     stack: [
       'Flutter',
@@ -323,7 +316,11 @@ const projects = <Project>[
       'Stripe',
       'go_router',
     ],
-    repository: 'https://github.com/menna3lwan/Flower-App',
+    links: [(Ui.readCode, Links.flowerApp)],
+    note: Tx(
+      'start here if you want to read code',
+      'ابدأ من هنا إن أردت قراءة الكود',
+    ),
   ),
   Project(
     title: Tx('Tracking App'),
@@ -335,8 +332,8 @@ const projects = <Project>[
     image: 'tracking',
     kinds: {ProjectKind.training, ProjectKind.team},
     description: Tx(
-      'Driver-side delivery app: live location tracking, distance calculation, order status, and secure token storage with auto-refresh.',
-      'تطبيق التوصيل من جهة السائق: تتبّع حي للموقع وحساب المسافة وحالة الطلب وتخزين آمن للرموز مع تحديث تلقائي.',
+      'The driver’s side of the same flower delivery service: live location tracking, distance calculation, order status, and secure token storage with auto-refresh.',
+      'جهة السائق في خدمة توصيل الزهور نفسها: تتبّع حي للموقع وحساب المسافة وحالة الطلب، وتخزين آمن للرموز مع تحديث تلقائي.',
     ),
     myPart: Tx(
       'Began as a team project; I maintain it independently.',
@@ -347,7 +344,7 @@ const projects = <Project>[
       'يجب أن يظل موقع السائق وحالة الطلب محدّثين أثناء الحركة.',
     ),
     stack: ['Flutter', 'BLoC / Cubit', 'Dio + Retrofit', 'freezed', 'Maps'],
-    repository: 'https://github.com/menna3lwan/Tracking_app',
+    links: [(Ui.readCode, '${Links.github}/Tracking_app')],
   ),
   Project(
     title: Tx('MentorX'),
@@ -356,11 +353,11 @@ const projects = <Project>[
     image: 'mentorx',
     kinds: {ProjectKind.team},
     description: Tx(
-      'Student app with 20+ screens on the EduCore REST API, with AI-driven learning-path insights.',
-      'تطبيق للطالب بأكثر من 20 شاشة على EduCore REST API، مع رؤى لمسار التعلم مدعومة بالذكاء الاصطناعي.',
+      'A pair of learning apps, for students and for parents, in one Melos workspace. The student app has 20+ screens on the EduCore REST API, with AI-driven learning-path insights.',
+      'تطبيقان للتعلم، واحد للطلاب وآخر لأولياء الأمور، في مساحة عمل Melos واحدة. تطبيق الطالب بأكثر من 20 شاشة على EduCore REST API، مع رؤى لمسار التعلم مدعومة بالذكاء الاصطناعي.',
     ),
     myPart: Tx(
-      'Contributing member of a team: the shared localisation layer, the notification-service boundary, and parent authentication and financial repositories.',
+      'Contributing member of a team: the shared localization layer, the notification-service boundary, and parent authentication and financial repositories.',
       'عضوة مساهمة في فريق: طبقة الترجمة المشتركة، وحدود خدمة الإشعارات، ومستودعات المصادقة والماليات لولي الأمر.',
     ),
     challenge: Tx(
@@ -368,7 +365,7 @@ const projects = <Project>[
       'تطبيقان يتشاركان قاعدة كود واحدة دون تعارض.',
     ),
     stack: ['Flutter', 'Melos', 'BLoC / Cubit', 'Dio'],
-    repository: 'https://github.com/menna3lwan/mentor-x-app',
+    links: [(Ui.readCode, '${Links.github}/mentor-x-app')],
   ),
   Project(
     title: Tx('Online Exams', 'الامتحانات الإلكترونية'),
@@ -389,7 +386,7 @@ const projects = <Project>[
       'جلسة بوقت محدد مع تنقّل بين الأسئلة وأنواع متعددة ومراجعة الإجابات.',
     ),
     stack: ['Flutter', 'BLoC / Cubit', 'Clean Architecture', 'Dio'],
-    repository: 'https://github.com/menna3lwan/exam_app',
+    links: [(Ui.readCode, '${Links.github}/exam_app')],
   ),
 ];
 
@@ -567,31 +564,65 @@ const journey = <Experience>[
 
 const pullRequests = <PullRequest>[
   PullRequest(
-    'flutter_secure_storage',
-    1316,
-    Tx(
-      'Windows read failures are no longer treated as an empty store.',
-      'فشل القراءة على Windows لم يعد يُعامل كمخزن فارغ.',
+    repository: 'flutter_secure_storage',
+    number: 1316,
+    title: Tx(
+      'One locked file could erase every saved value',
+      'ملف مقفول واحد كان يمكن أن يمحو كل القيم المحفوظة',
     ),
-    'https://github.com/juliansteenbakker/flutter_secure_storage/pull/1316',
+    summary: Tx(
+      'On Windows, a storage file that failed to read, because it was locked for example, was treated as empty, and the next write erased every other saved value. With the fix, only a missing file counts as empty.',
+      'على Windows كان ملف التخزين الذي تتعذر قراءته، لأنه مقفول مثلًا، يُعامل كأنه فارغ، فتمحو الكتابة التالية كل القيم الأخرى المحفوظة. مع الإصلاح لا يُعد فارغًا إلا الملف غير الموجود.',
+    ),
+    scene: Scene(
+      'storage',
+      Tx(
+        'Before: a locked file looks empty, so one write erases it. After: the write stops and the saved values stay.',
+        'قبل: يبدو الملف المقفول فارغًا فتمحوه كتابة واحدة. بعد: تتوقف الكتابة وتبقى القيم المحفوظة.',
+      ),
+    ),
+    url:
+        'https://github.com/juliansteenbakker/flutter_secure_storage/pull/1316',
   ),
   PullRequest(
-    'pluto_grid',
-    1165,
-    Tx(
-      'Configuration and text-direction changes now notify listeners.',
-      'تغييرات الإعدادات واتجاه النص تُخطر المستمعين الآن.',
+    repository: 'pluto_grid',
+    number: 1165,
+    title: Tx(
+      'The grid changed direction and its cells didn’t',
+      'غيّر الجدول اتجاهه ولم تغيّره خلاياه',
     ),
-    'https://github.com/bosskmk/pluto_grid/pull/1165',
+    summary: Tx(
+      'Changing the text direction or the configuration updated the grid but never told its cells, so they kept the old look until something else redrew them. The fix notifies them, and waits for the end of the frame when the change comes during a build.',
+      'كان تغيير اتجاه النص أو الإعدادات يُحدّث الجدول دون أن يُخطر خلاياه، فتبقى على شكلها القديم حتى يعيد شيء آخر رسمها. الإصلاح يُخطرها، وينتظر نهاية الإطار إن جاء التغيير أثناء build.',
+    ),
+    scene: Scene(
+      'grid',
+      Tx(
+        'A grid switches from English to Arabic. Before: its cells keep their old look. After: they turn around with it.',
+        'جدول ينتقل من الإنجليزية إلى العربية. قبل: تحتفظ خلاياه بشكلها القديم. بعد: تنقلب معه.',
+      ),
+    ),
+    url: 'https://github.com/bosskmk/pluto_grid/pull/1165',
   ),
   PullRequest(
-    'saber',
-    1912,
-    Tx(
-      'Clamps horizontal panning when the canvas is zoomed in.',
-      'تقييد السحب الأفقي عند تكبير مساحة الرسم.',
+    repository: 'saber',
+    number: 1912,
+    title: Tx(
+      'Zooming in pushed the page away',
+      'كان التكبير يدفع الصفحة بعيدًا',
     ),
-    'https://github.com/saber-notes/saber/pull/1912',
+    summary: Tx(
+      'The gap beside a page kept growing as you zoomed in, up to about ten times. The fix clamps horizontal panning to the page’s own width, so the page stays centered.',
+      'كانت المسافة بجوار الصفحة تتسع كلما زاد التكبير، حتى نحو عشرة أضعاف. الإصلاح يحصر السحب الأفقي في عرض الصفحة نفسها، فتبقى في المنتصف.',
+    ),
+    scene: Scene(
+      'zoom',
+      Tx(
+        'Before: zooming in pushes the page to the side. After: it stays centered.',
+        'قبل: يدفع التكبير الصفحة إلى الجانب. بعد: تبقى في المنتصف.',
+      ),
+    ),
+    url: 'https://github.com/saber-notes/saber/pull/1912',
   ),
 ];
 
@@ -694,4 +725,8 @@ abstract final class Links {
   static const github = 'https://github.com/menna3lwan';
   static const linkedIn = 'https://linkedin.com/in/menna-elwan';
   static const cvPdf = 'assets/assets/files/Menna-Elwan-CV.pdf';
+  static const xperStock =
+      'https://play.google.com/store/apps/details?id=com.dataheros.jard';
+  static const xperData = 'https://apps.apple.com/app/id6754386308';
+  static const flowerApp = '$github/Flower-App';
 }

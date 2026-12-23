@@ -105,3 +105,11 @@ class Palette extends ThemeExtension<Palette> {
   Palette lerp(Palette? other, double t) =>
       other == null || t < 0.5 ? this : other;
 }
+
+/// Colored paper, which looks the same in both themes.
+abstract final class Sticky {
+  static const orange = Color(0xFFE04010);
+  static const yellow = Color(0xFFFFF1B8);
+  static const peach = Color(0xFFFFD9CC);
+  static const ink = Color(0xFF101010);
+}

@@ -37,6 +37,7 @@ class SideTabs extends StatelessWidget {
                         24,
                         color: context.palette.tabs[index].$2,
                         height: 1,
+                        latin: !hasArabic(label),
                       ),
                     ),
                   ),

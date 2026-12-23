@@ -47,10 +47,55 @@ class Principle {
   final Tx body;
 }
 
-class StickyNote {
-  const StickyNote(this.front, this.back);
-  final Tx front;
-  final Tx back;
+/// A drawing from assets/drawings.json.
+class Scene {
+  const Scene(this.drawing, this.label, {this.next});
+  final String drawing;
+
+  /// What happens in it, for visitors who cannot see it.
+  final Tx label;
+
+  /// The button that leads to the scene after this one, if there is one.
+  final Tx? next;
+}
+
+/// What a line of an answer is about.
+enum Aspect { tempting, pick, price }
+
+/// How I would answer a question.
+class Answer {
+  const Answer(this.lines, this.scenes, {this.button});
+
+  /// Lines without an aspect are plain text. `[words](address)` is a link.
+  final List<(Aspect?, Tx)> lines;
+
+  /// Shown one at a time.
+  final List<Scene> scenes;
+
+  /// What the visitor taps to try this answer, if there is a choice.
+  final Tx? button;
+}
+
+/// A question on the wall.
+class Case {
+  const Case({
+    required this.question,
+    required this.doodle,
+    required this.name,
+    required this.answers,
+    this.situation,
+  });
+
+  /// Broken into lines the way it is written on its note.
+  final Tx question;
+  final String doodle;
+
+  /// The name that engineers know the answer by.
+  final Tx name;
+
+  /// Sets the scene when there is more than one answer to try.
+  final Tx? situation;
+  final List<Answer> answers;
 }
 
 class ProjectFilter {
@@ -72,21 +117,32 @@ class Project {
     required this.myPart,
     required this.challenge,
     required this.stack,
-    this.repository,
+    this.scene,
+    this.links = const [],
+    this.note,
   });
 
   final Tx title;
   final Tx meta;
   final String initial;
 
-  /// File name under `assets/images/`, without the extension.
+  /// The photo is `work-<image>.webp` under `assets/images/`, and the one that
+  /// moves is `work-<image>-moving.webp`.
   final String image;
   final Set<ProjectKind> kinds;
   final Tx description;
   final Tx myPart;
+
+  /// `[words](address)` is a link.
   final Tx challenge;
+  final Scene? scene;
   final List<String> stack;
-  final String? repository;
+
+  /// Where to see the project: its code, or its page in a store.
+  final List<(Tx, String)> links;
+
+  /// Something handwritten next to the links.
+  final Tx? note;
 }
 
 class Experience {
@@ -98,10 +154,19 @@ class Experience {
 }
 
 class PullRequest {
-  const PullRequest(this.repository, this.number, this.summary, this.url);
+  const PullRequest({
+    required this.repository,
+    required this.number,
+    required this.title,
+    required this.summary,
+    required this.scene,
+    required this.url,
+  });
   final String repository;
   final int number;
+  final Tx title;
   final Tx summary;
+  final Scene scene;
   final String url;
 }
 

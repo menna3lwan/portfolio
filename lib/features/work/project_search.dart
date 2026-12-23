@@ -1,4 +1,5 @@
 import '../../content/models.dart';
+import '../../widgets/copy.dart';
 
 /// Case-insensitive match of [query] against the given strings.
 bool textMatches(String query, Iterable<String> haystack) {
@@ -15,8 +16,20 @@ bool projectMatches(Project project, String query, String language) =>
         project.myPart,
         project.challenge,
       ])
-        text.of(language),
+        withoutLinks(text.of(language)),
       ...project.stack,
+    ]);
+
+bool caseMatches(Case item, String query, String language) =>
+    textMatches(query, [
+      for (final text in [
+        item.question,
+        item.name,
+        ?item.situation,
+        for (final answer in item.answers)
+          for (final (_, line) in answer.lines) line,
+      ])
+        withoutLinks(text.of(language)).replaceAll('\n', ' '),
     ]);
 
 bool experienceMatches(Experience item, String query, String language) =>

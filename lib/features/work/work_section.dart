@@ -4,9 +4,12 @@ import '../../content/models.dart';
 import '../../content/portfolio_content.dart';
 import '../../theme/app_theme.dart';
 import '../../widgets/buttons.dart';
+import '../../widgets/copy.dart';
 import '../../widgets/hand.dart';
 import '../../widgets/layout.dart';
+import '../../widgets/on_screen.dart';
 import '../../widgets/paper.dart';
+import '../../widgets/sketch.dart';
 import 'project_search.dart';
 
 class WorkSection extends StatefulWidget {
@@ -29,6 +32,13 @@ class _WorkSectionState extends State<WorkSection> {
             projectMatches(project, widget.query, context.language))
           project,
     ];
+    final cards = [
+      // Global keys keep an opened card open when the filter moves it to the
+      // other column.
+      for (final project in visible)
+        ProjectCard(key: GlobalObjectKey(project), project: project),
+    ];
+    final roomy = MediaQuery.sizeOf(context).width >= Breakpoints.roomy;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -56,15 +66,11 @@ class _WorkSectionState extends State<WorkSection> {
           Text(
             context.tr(Ui.noMatch),
             style: context.text(16, color: context.palette.muted),
-          ),
-        Column(
-          spacing: 18,
-          children: [
-            // Keyed so an opened card stays with its project while filtering.
-            for (final project in visible)
-              ProjectCard(key: ValueKey(project.image), project: project),
-          ],
-        ),
+          )
+        else if (roomy && cards.length > 1)
+          TwoColumns(children: cards)
+        else
+          Column(spacing: 20, children: cards),
       ],
     );
   }
@@ -84,150 +90,215 @@ class _ProjectCardState extends State<ProjectCard> {
 
   @override
   Widget build(BuildContext context) {
-    final split = MediaQuery.sizeOf(context).width >= Breakpoints.split;
-    final preview = _Preview(project: widget.project);
-    final body = _body(context);
+    final project = widget.project;
     return PaperCard(
       padding: EdgeInsets.all(isCompact(context) ? 18 : 24),
-      child: split
-          ? Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Expanded(child: body),
-                const SizedBox(width: 28),
-                SizedBox(width: 300, height: 280, child: preview),
-              ],
-            )
-          : Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                body,
-                const SizedBox(height: 20),
-                SizedBox(height: 250, child: preview),
-              ],
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          final width = constraints.maxWidth;
+          final photo = _Photo(project);
+          final part = [
+            const SizedBox(height: 16),
+            _part(context),
+            const SizedBox(height: 8),
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: Semantics(
+                expanded: _open,
+                child: LinkText(
+                  label: context.tr(_open ? Ui.close : Ui.readIt),
+                  onPressed: () => setState(() => _open = !_open),
+                ),
+              ),
             ),
+          ];
+          // A card as wide as the page has room for the text next to pictures.
+          final beside = width >= 800;
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              if (width >= 480)
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  spacing: 24,
+                  children: [
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [_story(context), if (beside) ...part],
+                      ),
+                    ),
+                    SizedBox(
+                      width: (width * 0.42).clamp(210, 300),
+                      child: photo,
+                    ),
+                  ],
+                )
+              else ...[
+                _story(context),
+                const SizedBox(height: 16),
+                Center(
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 300),
+                    child: photo,
+                  ),
+                ),
+              ],
+              if (!beside) ...part,
+              if (_open) ..._more(context, beside: beside),
+            ],
+          );
+        },
+      ),
     );
   }
 
-  Widget _body(BuildContext context) {
+  Widget _story(BuildContext context) {
     final project = widget.project;
     final palette = context.palette;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Row(
-          children: [
-            ExcludeSemantics(
-              child: CircleAvatar(
-                radius: 20,
-                backgroundColor: palette.well,
-                child: Text(
-                  project.initial,
-                  style: context.text(
-                    16,
-                    weight: FontWeight.w800,
-                    color: palette.muted,
-                  ),
-                ),
-              ),
-            ),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Text(
-                context.tr(project.meta),
-                style: context.text(14, color: palette.muted),
-              ),
-            ),
-          ],
+        Text(
+          context.tr(project.meta),
+          style: context.text(14, color: palette.muted),
         ),
-        const SizedBox(height: 12),
+        const SizedBox(height: 4),
         Text(
           context.tr(project.title),
           style: context.text(22, weight: FontWeight.w700, height: 1.35),
         ),
-        const SizedBox(height: 6),
+        const SizedBox(height: 8),
         Text(
           context.tr(project.description),
           style: context.text(16, color: palette.body),
         ),
-        const SizedBox(height: 14),
-        Container(
-          width: double.infinity,
-          padding: const EdgeInsets.fromLTRB(14, 10, 14, 12),
-          decoration: BoxDecoration(
-            color: palette.frame,
-            borderRadius: BorderRadius.circular(8),
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                context.tr(Ui.myPart),
-                style: context.hand(24, color: palette.ok),
-              ),
-              Text(context.tr(project.myPart), style: context.text(15)),
-            ],
-          ),
-        ),
-        const SizedBox(height: 8),
-        Semantics(
-          expanded: _open,
-          child: LinkText(
-            label: context.tr(_open ? Ui.close : Ui.readIt),
-            onPressed: () => setState(() => _open = !_open),
-          ),
-        ),
-        if (_open) ...[
-          Divider(color: palette.line, height: 24),
-          Text(
-            context.tr(Ui.challenge),
-            style: context.text(14, weight: FontWeight.w700),
-          ),
-          Text(
-            context.tr(project.challenge),
-            style: context.text(15, color: palette.body),
-          ),
-          const SizedBox(height: 12),
-          Wrap(
-            spacing: 8,
-            runSpacing: 8,
-            children: [for (final item in project.stack) Tag(item)],
-          ),
-          if (project.repository case final url?) ...[
-            const SizedBox(height: 8),
-            LinkText(
-              label: context.tr(Ui.viewCode),
-              onPressed: () => openLink(context, url),
-            ),
-          ],
-        ],
       ],
     );
   }
+
+  Widget _part(BuildContext context) {
+    final palette = context.palette;
+    return Container(
+      padding: const EdgeInsets.fromLTRB(14, 10, 14, 12),
+      decoration: BoxDecoration(
+        color: palette.frame,
+        borderRadius: BorderRadius.circular(8),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            context.tr(Ui.myPart),
+            style: context.hand(24, color: palette.ok),
+          ),
+          Text(context.tr(widget.project.myPart), style: context.text(15)),
+        ],
+      ),
+    );
+  }
+
+  /// The challenge, with its drawing [beside] it or below it.
+  List<Widget> _more(BuildContext context, {required bool beside}) {
+    final project = widget.project;
+    final sketch = project.scene == null ? null : Sketch(project.scene!);
+    final challenge = [
+      Text(
+        context.tr(Ui.challenge),
+        style: context.text(14, weight: FontWeight.w700),
+      ),
+      Copy(
+        project.challenge,
+        style: context.text(15, color: context.palette.body),
+      ),
+    ];
+    final details = [
+      const SizedBox(height: 14),
+      Wrap(
+        spacing: 8,
+        runSpacing: 8,
+        children: [for (final item in project.stack) Tag(item)],
+      ),
+      if (project.links.isNotEmpty) ...[
+        const SizedBox(height: 8),
+        Wrap(
+          spacing: 24,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          children: [
+            for (final (label, url) in project.links)
+              LinkText(
+                label: context.tr(label),
+                onPressed: () => openLink(context, url),
+              ),
+            if (project.note case final note?)
+              HandText(context.tr(note), size: 24, tilt: -0.02),
+          ],
+        ),
+      ],
+    ];
+    return [
+      Divider(color: context.palette.line, height: 24),
+      if (beside && sketch != null)
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          spacing: 24,
+          children: [
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [...challenge, ...details],
+              ),
+            ),
+            SizedBox(width: 460, child: sketch),
+          ],
+        )
+      else ...[
+        ...challenge,
+        if (sketch != null) ...[const SizedBox(height: 14), sketch],
+        ...details,
+      ],
+    ];
+  }
 }
 
-class _Preview extends StatelessWidget {
-  const _Preview({required this.project});
+/// The app in a taped print. It moves while it is on the screen, and is not
+/// downloaded before it is close to it.
+class _Photo extends StatefulWidget {
+  const _Photo(this.project);
 
   final Project project;
 
   @override
+  State<_Photo> createState() => _PhotoState();
+}
+
+class _PhotoState extends State<_Photo> {
+  bool _near = false;
+  bool _wanted = false;
+
+  @override
   Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(10),
-        gradient: LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          colors: [context.palette.shotStart, context.palette.shotEnd],
-        ),
-      ),
-      child: Image.asset(
-        'assets/images/${project.image}.webp',
-        fit: BoxFit.contain,
-        filterQuality: FilterQuality.medium,
-        semanticLabel: context.tr(project.title),
+    final still = MediaQuery.disableAnimationsOf(context);
+    return OnScreen(
+      ahead: 600,
+      onChanged: (near) => setState(() {
+        _near = near;
+        _wanted |= near;
+      }),
+      child: AspectRatio(
+        aspectRatio: 560 / 540,
+        child: _wanted
+            ? TickerMode(
+                enabled: _near,
+                child: Image.asset(
+                  'assets/images/work-${widget.project.image}'
+                  '${still ? '' : '-moving'}.webp',
+                  filterQuality: FilterQuality.medium,
+                  gaplessPlayback: true,
+                  semanticLabel: context.tr(widget.project.title),
+                ),
+              )
+            : null,
       ),
     );
   }

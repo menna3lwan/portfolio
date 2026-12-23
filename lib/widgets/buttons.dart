@@ -3,12 +3,14 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../theme/app_theme.dart';
 
-/// Opens a link in a new tab; tells the visitor if the browser refuses.
+/// Opens a link in a new tab, and a letter in the visitor's mail program; tells
+/// the visitor if the browser refuses.
 Future<void> openLink(BuildContext context, String url) async {
   final messenger = ScaffoldMessenger.maybeOf(context);
+  final uri = Uri.base.resolve(url);
   final opened = await launchUrl(
-    Uri.base.resolve(url),
-    webOnlyWindowName: '_blank',
+    uri,
+    webOnlyWindowName: uri.isScheme('mailto') ? '_self' : '_blank',
   );
   if (!opened) {
     messenger?.showSnackBar(SnackBar(content: Text(url)));
@@ -146,7 +148,10 @@ class Tag extends StatelessWidget {
         color: context.palette.well,
         borderRadius: BorderRadius.circular(6),
       ),
-      child: Text(label, style: context.hand(19, color: context.palette.body)),
+      child: Text(
+        label,
+        style: context.hand(19, color: context.palette.body, latin: true),
+      ),
     );
   }
 }
