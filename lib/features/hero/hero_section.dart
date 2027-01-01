@@ -2,13 +2,13 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../content/portfolio_content.dart';
 import '../../theme/app_theme.dart';
-import '../../theme/palette.dart';
 import '../../widgets/buttons.dart';
 import '../../widgets/copy.dart';
 import '../../widgets/entrance.dart';
 import '../../widgets/hand.dart';
 import '../../widgets/layout.dart';
 import '../../widgets/paper.dart';
+import '../../widgets/stamp.dart';
 import 'headline.dart';
 import 'offline_demo.dart';
 
@@ -133,104 +133,32 @@ class _Portrait extends StatelessWidget {
       children: [
         Transform.rotate(
           angle: 0.035,
-          child: Container(
-            padding: const EdgeInsets.fromLTRB(12, 12, 12, 4),
-            decoration: BoxDecoration(
-              // A printed photo stays white in both themes.
-              color: Colors.white,
-              border: Border.all(color: context.palette.line, width: 1.5),
-              boxShadow: const [
-                BoxShadow(
-                  color: Color(0x1A000000),
-                  blurRadius: 28,
-                  offset: Offset(0, 10),
-                ),
-              ],
+          child: PhotoPrint(
+            photo: const AspectRatio(
+              aspectRatio: 1,
+              child: Image(
+                image: AssetImage('assets/images/portrait.webp'),
+                fit: BoxFit.cover,
+                alignment: Alignment(0, -0.6),
+                semanticLabel: 'Menna Elwan at her graduation',
+              ),
             ),
-            child: Column(
-              children: [
-                const AspectRatio(
-                  aspectRatio: 1,
-                  child: Image(
-                    image: AssetImage('assets/images/portrait.webp'),
-                    fit: BoxFit.cover,
-                    alignment: Alignment(0, -0.6),
-                    semanticLabel: 'Menna Elwan at her graduation',
-                  ),
-                ),
-                Padding(
-                  padding: const EdgeInsets.only(top: 6),
-                  child: Text(
-                    context.tr(Ui.classOf),
-                    style: context.hand(26, color: const Color(0xFF101010)),
-                  ),
-                ),
-              ],
-            ),
+            caption: context.tr(Ui.classOf),
           ),
         ),
         const PositionedDirectional(top: -10, start: 28, child: Tape()),
-        const PositionedDirectional(bottom: 34, start: -14, child: _Stamp()),
-      ],
-    );
-  }
-}
-
-/// A rubber stamp that lands on the photo.
-class _Stamp extends StatelessWidget {
-  const _Stamp();
-
-  @override
-  Widget build(BuildContext context) {
-    Widget frame(double width, double radius, double inset, Widget child) =>
-        DecoratedBox(
-          decoration: BoxDecoration(
-            border: Border.all(color: Sticky.orange, width: width),
-            borderRadius: BorderRadius.circular(radius),
-          ),
-          child: Padding(padding: EdgeInsets.all(inset), child: child),
-        );
-    return IgnorePointer(
-      child: Entrance(
-        delay: const Duration(milliseconds: 1000),
-        duration: const Duration(milliseconds: 380),
-        curve: Curves.easeInCubic,
-        builder: (context, progress) => Opacity(
-          opacity: progress,
-          child: Transform.scale(
-            scale: 2.1 - 1.1 * progress,
-            child: Transform.rotate(
-              angle: -0.1,
-              child: ColoredBox(
-                color: const Color(0xD9FFFFFF),
-                child: frame(
-                  2.6,
-                  7,
-                  2.4,
-                  frame(
-                    1,
-                    4,
-                    5,
-                    Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 6),
-                      child: Text(
-                        context.tr(Ui.edition),
-                        style: context.text(
-                          15,
-                          weight: FontWeight.w700,
-                          color: Sticky.orange,
-                          height: 1.2,
-                          spacing: 2,
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-            ),
+        PositionedDirectional(
+          bottom: 34,
+          start: -14,
+          child: Entrance(
+            delay: const Duration(milliseconds: 1000),
+            duration: const Duration(milliseconds: 380),
+            curve: Curves.easeInCubic,
+            builder: (context, landed) =>
+                Stamp(context.tr(Ui.edition), landed: landed),
           ),
         ),
-      ),
+      ],
     );
   }
 }

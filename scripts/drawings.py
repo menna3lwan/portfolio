@@ -34,6 +34,7 @@ ink.FONTS = ROOT / 'assets/fonts'
 import answers  # noqa: E402
 import build  # noqa: E402
 import cases  # noqa: E402
+import collab  # noqa: E402
 import fixes  # noqa: E402
 import labels  # noqa: E402
 
@@ -270,13 +271,13 @@ def scene(svg):
     }
 
 
-def doodle(name):
-    """A small drawing for a sticky note, which moves once when it is asked to."""
-    still, moving, (rest, there, back, end) = labels.DOODLES[name]
+def doodle(still, moving, path, width=44, height=40):
+    """A small drawing that moves once when it is asked to."""
+    rest, there, back, end = path
     x, y, w, h = bounds(parse(moving))
     keys = [(0, rest), (.35, there), (.75, back), (1.05, end)]
     return {
-        'width': 44, 'height': 40, 'seconds': 1.05,
+        'width': width, 'height': height, 'seconds': 1.05,
         'parts': shapes(parse(still), None, {}) + [{
             'parts': shapes(parse(moving), None, {}),
             'track': {
@@ -300,8 +301,10 @@ def main():
         scenes[f'friday-{first}'] = scene(answers.friday(c, faces, first))
     scenes['grid'] = scene(fixes.grid(c, faces, arabic))
     scenes['letter'] = scene(labels.letter(c, faces[2], build.seal))
-    for name in labels.DOODLES:
-        scenes[f'doodle-{name}'] = doodle(name)
+    for name, parts in labels.DOODLES.items():
+        scenes[f'doodle-{name}'] = doodle(*parts)
+    for name, (width, height, *parts) in collab.doodles(c).items():
+        scenes[f'doodle-{name}'] = doodle(*parts, width, height)
 
     out = ROOT / 'assets/drawings.json'
     lines = (f'{json.dumps(k)}:{json.dumps(v, ensure_ascii=False, separators=(",", ":"))}' for k, v in scenes.items())

@@ -8,9 +8,11 @@ import '../../widgets/buttons.dart';
 import '../../widgets/layout.dart';
 import '../../widgets/paper.dart';
 import '../cases/cases_section.dart';
+import '../collab/collab_section.dart';
 import '../cv/cv_dialog.dart';
 import '../hero/hero_section.dart';
 import '../sections/sections.dart';
+import '../work/project_search.dart';
 import '../work/work_section.dart';
 import 'header.dart';
 import 'side_tabs.dart';
@@ -92,6 +94,17 @@ class _HomePageState extends State<HomePage> {
     );
   }
 
+  /// Shows what the search found. JOBY is not one of the filtered projects, so
+  /// a search for it or its tools leads to the collab.
+  void _goToMatch() {
+    final query = _search.text;
+    final language = context.language;
+    final inWork = projects.any((p) => projectMatches(p, query, language));
+    _goTo(
+      !inWork && collabMatches(query, language) ? Section.collab : Section.work,
+    );
+  }
+
   void _goHome() {
     if (_scrollDuration == Duration.zero) {
       _scroll.jumpTo(0);
@@ -129,7 +142,7 @@ class _HomePageState extends State<HomePage> {
             current: _current,
             searchController: _search,
             searchFocus: _searchFocus,
-            onSearchSubmitted: () => _goTo(Section.work),
+            onSearchSubmitted: _goToMatch,
             onSection: _goTo,
             onHome: _goHome,
             onCv: () => showCv(context),
@@ -163,6 +176,10 @@ class _HomePageState extends State<HomePage> {
                               builder: (query) => WorkSection(query: query),
                             ),
                             anchor: Section.work,
+                          ),
+                          section(
+                            const CollabSection(),
+                            anchor: Section.collab,
                           ),
                           section(const PrinciplesSection()),
                           section(

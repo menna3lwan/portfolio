@@ -1,4 +1,5 @@
 import '../../content/models.dart';
+import '../../content/portfolio_content.dart';
 import '../../widgets/copy.dart';
 
 /// Case-insensitive match of [query] against the given strings.
@@ -19,6 +20,20 @@ bool projectMatches(Project project, String query, String language) =>
         withoutLinks(text.of(language)),
       ...project.stack,
     ]);
+
+bool collabMatches(String query, String language) => textMatches(query, [
+  for (final text in [
+    Ui.collab,
+    Ui.collabSub,
+    Ui.jobyTitle,
+    Ui.jobyStory,
+    Ui.mennaPart,
+    Ui.ismailPart,
+    for (final part in jobyParts) ...[part.name, part.description],
+  ])
+    text.of(language),
+  for (final part in jobyParts) ...part.tools,
+]);
 
 bool caseMatches(Case item, String query, String language) =>
     textMatches(query, [

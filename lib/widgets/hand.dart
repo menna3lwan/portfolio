@@ -35,9 +35,10 @@ class HandText extends StatelessWidget {
 
 /// A handwritten note with a hand-drawn arrow pointing at what follows.
 class ArrowNote extends StatelessWidget {
-  const ArrowNote(this.text, {super.key, this.center = false});
+  const ArrowNote(this.text, {super.key, this.size = 30, this.center = false});
 
   final String text;
+  final double size;
   final bool center;
 
   @override
@@ -48,7 +49,7 @@ class ArrowNote extends StatelessWidget {
           : MainAxisAlignment.start,
       crossAxisAlignment: CrossAxisAlignment.end,
       children: [
-        Flexible(child: HandText(text)),
+        Flexible(child: HandText(text, size: size)),
         const SizedBox(width: 6),
         ExcludeSemantics(
           child: Transform.translate(

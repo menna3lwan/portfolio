@@ -25,15 +25,16 @@ Actions is unavailable, run `sh scripts/publish.sh build/web` after building; pu
 ## Shared with the GitHub profile
 
 The site and the README of [menna3lwan/menna3lwan](https://github.com/menna3lwan/menna3lwan)
-show the same questions, project stories and pull requests. The text is written in both
-places, so change both. The pictures are made there and copied here:
+show the same questions, project stories, collab and pull requests. The text is written in
+both places, so change both. The pictures are made there and copied here:
 
 - `assets/drawings.json`: run `python3 scripts/drawings.py <checkout of that repository>`,
   then translate new words in `lib/content/drawing_words.dart`.
 - `assets/images/work-*.webp`: copy the same files from its `assets/`.
 
-Its scripts read the fonts, `xper.webp`, `hen.webp` and `mentorx.webp` from `assets/`, so
-keep those.
+Its scripts read the fonts, `xper.webp`, `hen.webp`, `mentorx.webp` and `joby-*-en.webp`
+from `assets/`, so keep those. The `joby-*.webp` files show the home page of the JOBY website
+in a window of 1262 × 800 and on a phone, in both languages, and its logo in white.
 
 ## Files
 
