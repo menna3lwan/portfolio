@@ -78,6 +78,88 @@ class PaperCard extends StatelessWidget {
   }
 }
 
+/// A printed photo with handwriting below it. It stays white in both themes.
+class PhotoPrint extends StatelessWidget {
+  const PhotoPrint({
+    super.key,
+    required this.photo,
+    required this.caption,
+    this.size = 26,
+    this.latin = false,
+  });
+
+  final Widget photo;
+  final String caption;
+  final double size;
+
+  /// The caption is a name that is the same in both languages.
+  final bool latin;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.fromLTRB(12, 12, 12, 4),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        border: Border.all(color: context.palette.line, width: 1.5),
+        boxShadow: const [
+          BoxShadow(
+            color: Color(0x1A000000),
+            blurRadius: 28,
+            offset: Offset(0, 10),
+          ),
+        ],
+      ),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          photo,
+          Padding(
+            padding: const EdgeInsets.only(top: 6),
+            child: Text(
+              caption,
+              style: context.hand(size, color: Sticky.ink, latin: latin),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Paper that lies at an angle and straightens under the mouse.
+class Tilted extends StatefulWidget {
+  const Tilted({super.key, required this.degrees, required this.builder});
+
+  final double degrees;
+
+  /// Gets whether the mouse is over the paper.
+  final Widget Function(BuildContext context, bool hovered) builder;
+
+  @override
+  State<Tilted> createState() => _TiltedState();
+}
+
+class _TiltedState extends State<Tilted> {
+  bool _hovered = false;
+
+  @override
+  Widget build(BuildContext context) {
+    return MouseRegion(
+      onEnter: (_) => setState(() => _hovered = true),
+      onExit: (_) => setState(() => _hovered = false),
+      child: AnimatedRotation(
+        turns: _hovered ? 0 : widget.degrees / 360,
+        duration: MediaQuery.disableAnimationsOf(context)
+            ? Duration.zero
+            : const Duration(milliseconds: 250),
+        curve: Curves.easeOut,
+        child: widget.builder(context, _hovered),
+      ),
+    );
+  }
+}
+
 /// A strip of tape; place it in a [Stack] with `clipBehavior: Clip.none`.
 class Tape extends StatelessWidget {
   const Tape({super.key, this.width = 104, this.height = 24});

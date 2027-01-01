@@ -133,7 +133,7 @@ final class Shape extends Part {
 
   /// What the pen follows: the outline, or its dashes.
   late final Path line = switch (dash) {
-    (final on, final off) => _dashed(path, on, off),
+    (final on, final off) => dashed(path, on, off),
     null => path,
   };
 
@@ -266,7 +266,8 @@ Path _outline(String data) {
   return path;
 }
 
-Path _dashed(Path path, double on, double off) {
+/// [path] in strokes as long as [on], with gaps as long as [off].
+Path dashed(Path path, double on, double off) {
   final dashes = Path();
   for (final metric in path.computeMetrics()) {
     for (var at = 0.0; at < metric.length; at += on + off) {

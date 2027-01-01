@@ -8,9 +8,12 @@ import 'package:menna_portfolio/app/portfolio_app.dart';
 import 'package:menna_portfolio/app/settings.dart';
 import 'package:menna_portfolio/content/cases.dart';
 import 'package:menna_portfolio/content/drawing_words.dart';
+import 'package:menna_portfolio/content/models.dart';
 import 'package:menna_portfolio/content/portfolio_content.dart';
 import 'package:menna_portfolio/features/cases/case_answer.dart';
 import 'package:menna_portfolio/features/cases/case_note.dart';
+import 'package:menna_portfolio/features/collab/review_controller.dart';
+import 'package:menna_portfolio/features/collab/review_desk.dart';
 import 'package:menna_portfolio/features/hero/offline_demo_controller.dart';
 import 'package:menna_portfolio/features/splash/timeline.dart';
 import 'package:menna_portfolio/features/work/project_search.dart';
@@ -181,14 +184,23 @@ void main() {
 
   group('content', () {
     test('every project image exists', () {
-      for (final project in projects) {
-        for (final name in [project.image, '${project.image}-moving']) {
-          expect(
-            File('assets/images/work-$name.webp').existsSync(),
-            isTrue,
-            reason: name,
-          );
-        }
+      final names = [
+        for (final project in projects) ...[
+          'work-${project.image}',
+          'work-${project.image}-moving',
+        ],
+        for (final language in ['en', 'ar']) ...[
+          'joby-web-$language',
+          'joby-phone-$language',
+        ],
+        'joby-logo',
+      ];
+      for (final name in names) {
+        expect(
+          File('assets/images/$name.webp').existsSync(),
+          isTrue,
+          reason: name,
+        );
       }
     });
 
@@ -203,6 +215,9 @@ void main() {
           ],
           for (final project in projects) ?project.scene?.drawing,
           for (final fix in pullRequests) fix.scene.drawing,
+          for (final part in jobyParts) 'doodle-${part.doodle}',
+          'doodle-bin',
+          'doodle-cup',
           'letter',
         }),
       );
@@ -277,6 +292,8 @@ void main() {
       520,
       820,
       1024,
+      1160,
+      1260,
       1280,
       1440,
       1700,
@@ -366,6 +383,107 @@ void main() {
       final copy = calls.singleWhere((c) => c.method == 'Clipboard.setData');
       expect((copy.arguments as Map)['text'], Links.email);
       expect(find.text(Ui.copied.en), findsOneWidget);
+    });
+  });
+
+  group('the collab', () {
+    final publish = find.byKey(const Key('publish'));
+    final throwAway = find.byKey(const Key('throwAway'));
+
+    test('puts only real jobs online, whatever the visitor decides', () {
+      final review = ReviewController();
+      addTearDown(review.dispose);
+      for (final note in jobNotes) {
+        final wrong = review.decide(publish: !note.real);
+        expect(wrong, note.real ? Outcome.rescued : Outcome.binned);
+        expect(review.reply, (
+          note.real ? note.onThrow : note.onPublish,
+          good: false,
+        ));
+        review.settle(wrong);
+        if (!note.real) continue;
+        expect(review.job, note);
+        review.settle(review.decide(publish: true));
+      }
+      expect(review.job, isNull);
+      expect(review.online, [
+        firstOnline,
+        for (final note in jobNotes)
+          if (note.real) note.title,
+      ]);
+
+      review.restart();
+      expect(review.job, jobNotes.first);
+      expect(review.online, [firstOnline]);
+    });
+
+    Finder onDesk(Tx words) => find.descendant(
+      of: find.byType(ReviewDesk),
+      matching: find.text(words.en),
+    );
+
+    for (final moving in [false, true]) {
+      testWidgets('goes through the jobs and starts again, '
+          '${moving ? 'moving' : 'still'}', (tester) async {
+        // Low, so that no drawing further down is on the screen and repeats.
+        await _pump(tester, size: const Size(1280, 500), moving: moving);
+        for (final note in jobNotes) {
+          expect(onDesk(note.title), findsOneWidget);
+          await _tap(tester, note.real ? throwAway : publish);
+          if (!note.real) continue;
+          // It came back.
+          expect(onDesk(note.onThrow), findsOneWidget);
+          await _tap(tester, publish);
+          // Now it is on the website.
+          expect(onDesk(note.title), findsOneWidget);
+        }
+        expect(onDesk(Ui.allReal), findsOneWidget);
+        expect(throwAway, findsNothing);
+
+        await _tap(tester, find.widgetWithText(AppButton, Ui.startAgain.en));
+        expect(onDesk(jobNotes.first.title), findsOneWidget);
+        expect(onDesk(jobNotes.last.title), findsNothing);
+      });
+    }
+
+    testWidgets('takes one decision at a time', (tester) async {
+      await _pump(tester, size: const Size(1280, 500), moving: true);
+      await _tap(tester, publish);
+      expect(onDesk(jobNotes[1].title), findsOneWidget);
+      await tester.tap(throwAway);
+      await tester.pump();
+      // Long before it is in the bin.
+      await tester.pump(const Duration(milliseconds: 100));
+      await tester.tap(throwAway);
+      await tester.tap(publish);
+      await tester.pumpAndSettle();
+      expect(onDesk(jobNotes[2].title), findsOneWidget);
+    });
+
+    testWidgets('is reached from the header and from the search', (
+      tester,
+    ) async {
+      await _pump(tester);
+      final title = find.text(Ui.jobyTitle.en);
+      await tester.tap(find.widgetWithText(TextButton, Ui.collab.en));
+      await tester.pumpAndSettle();
+      expect(tester.getTopLeft(title).dy, inInclusiveRange(0, 900));
+
+      for (final (query, found) in [
+        // Projects come first.
+        ('flutter', Ui.workTitle),
+        ('next.js', Ui.jobyTitle),
+      ]) {
+        await tester.enterText(find.byKey(const Key('search')), query);
+        await tester.pumpAndSettle();
+        await tester.testTextInput.receiveAction(TextInputAction.done);
+        await tester.pumpAndSettle();
+        expect(
+          tester.getTopLeft(find.text(found.en)).dy,
+          inInclusiveRange(0, 900),
+          reason: query,
+        );
+      }
     });
   });
 

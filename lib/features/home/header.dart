@@ -9,6 +9,7 @@ import '../../widgets/layout.dart';
 /// Page sections reachable from the header.
 enum Section {
   work(Ui.work),
+  collab(Ui.collab),
   cases(Ui.cases),
   experience(Ui.experience),
   openSource(Ui.openSource),
@@ -20,7 +21,15 @@ enum Section {
   final Tx label;
 
   /// Contact has its own button rather than a nav link.
-  static const inNav = [work, cases, experience, openSource, skills, about];
+  static const inNav = [
+    work,
+    collab,
+    cases,
+    experience,
+    openSource,
+    skills,
+    about,
+  ];
 }
 
 class SiteHeader extends StatefulWidget {

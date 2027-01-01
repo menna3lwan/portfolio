@@ -145,6 +145,38 @@ class Project {
   final Tx? note;
 }
 
+/// A job that waits for my decision before it goes on JOBY.
+class JobNote {
+  const JobNote({
+    required this.real,
+    required this.title,
+    required this.place,
+    required this.sign,
+    required this.onPublish,
+    required this.onThrow,
+  });
+
+  final bool real;
+  final Tx title;
+  final Tx place;
+
+  /// What gives it away.
+  final Tx sign;
+
+  /// What I say when the visitor publishes it, and when they throw it away.
+  final Tx onPublish;
+  final Tx onThrow;
+}
+
+/// A part of a system, and what it is built with.
+class SystemPart {
+  const SystemPart(this.doodle, this.name, this.tools, this.description);
+  final String doodle;
+  final Tx name;
+  final List<String> tools;
+  final Tx description;
+}
+
 class Experience {
   const Experience(this.period, this.role, this.organisation, this.points);
   final Tx period;

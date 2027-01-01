@@ -1,10 +1,12 @@
 // Portfolio copy in English and Arabic. Source of facts: the CV dated
-// December 2026 and the project notes agreed with Menna.
+// December 2026 and the project notes agreed with Menna. For the collab: her
+// LinkedIn post of 19 December 2026 and the README of JOBY.
 import 'models.dart';
 
 abstract final class Ui {
   static const loading = Tx('Loading', 'جارٍ التحميل');
   static const work = Tx('Work', 'المشاريع');
+  static const collab = Tx('Collab', 'كولاب');
   static const cases = Tx('What if', 'ماذا لو');
   static const experience = Tx('Experience', 'الخبرة');
   static const openSource = Tx('Open source', 'المصدر المفتوح');
@@ -78,6 +80,72 @@ abstract final class Ui {
   static const noMatch = Tx(
     'No project matches that search.',
     'لا يوجد مشروع يطابق البحث.',
+  );
+  static const collabKicker = Tx('two names on this one', 'هذا المشروع باسمين');
+  static const collabSub = Tx(
+    'JOBY, with Ismail Magdy. A place for jobs I checked myself.',
+    'JOBY مع إسماعيل مجدي: مكان لوظائف تأكدتُ منها بنفسي.',
+  );
+  static const collabStamp = Tx('COLLAB NO. 1', 'كولاب رقم 1');
+  static const jobyLive = Tx('Live now', 'متاح الآن');
+  static const jobyMeta = Tx(
+    'December 2026 · Website and dashboard',
+    'ديسمبر 2026 · موقع ولوحة تحكم',
+  );
+  static const jobyTitle = Tx(
+    'JOBY · jobs checked by a person',
+    'JOBY · وظائف يراجعها إنسان',
+  );
+  static const jobyStory = Tx(
+    'Most jobs now go through someone you know, and that is unfair to a lot of people. I have those connections, so I put the jobs I can reach on one website that anyone can search. No account needed.',
+    'أغلب الوظائف اليوم تمر عبر شخص تعرفه، وهذا يظلم كثيرين. عندي هذه المعارف، فجمعتُ الوظائف التي أصل إليها في موقع واحد يبحث فيه أي شخص دون حساب.',
+  );
+  static const jobyPhoto = Tx(
+    'The JOBY website in a browser and on a phone: a search field and job categories.',
+    'موقع JOBY في المتصفح وعلى الموبايل: خانة بحث ومجالات الوظائف.',
+  );
+  static const openJoby = Tx('Open JOBY', 'افتح JOBY');
+  static const jobyCode = Tx('Read the code', 'اقرأ الكود');
+  static const jobyPost = Tx('The story on LinkedIn', 'القصة على LinkedIn');
+  static const whoDidWhat = Tx('who did what', 'من فعل ماذا');
+  static const menna = Tx('Menna', 'منة');
+  static const mennaPart = Tx(
+    'The website, the dashboard, the API with its database, and the daily automation.',
+    'الموقع، ولوحة التحكم، والـ API بقاعدة بياناته، والأتمتة اليومية.',
+  );
+  static const ismail = Tx('Ismail', 'إسماعيل');
+  static const ismailPart = Tx(
+    'JOBY, the mobile app. The idea for this collab started there.',
+    'تطبيق JOBY للموبايل، ومنه بدأت فكرة الكولاب.',
+  );
+  static const deskNote = Tx(
+    'your turn: is this job real?',
+    'دورك: هل هذه الوظيفة حقيقية؟',
+  );
+  static const deskTitle = Tx(
+    'Nothing goes live on its own',
+    'لا شيء يُنشر من تلقاء نفسه',
+  );
+  static const deskText = Tx(
+    'Every morning at 9 I get new jobs, and the last word is mine. Take my seat.',
+    'كل يوم الساعة 9 تصلني وظائف جديدة، والقرار الأخير لي. اجلس مكاني.',
+  );
+  static const publish = Tx('Publish', 'انشرها');
+  static const throwAway = Tx('Throw away', 'ارمِها');
+  static const startAgain = Tx('Start again', 'من البداية');
+  static const firstJob = Tx(
+    'First one today. Real?',
+    'أول واحدة اليوم. حقيقية؟',
+  );
+  static const realJob = Tx('REAL', 'حقيقية');
+  static const allReal = Tx(
+    'All real. See you tomorrow at 9.',
+    'كلها حقيقية. نلتقي غدًا الساعة 9.',
+  );
+  static const partsNote = Tx('for the curious ones', 'لمن يحب التفاصيل');
+  static const partsTitle = Tx(
+    'Four parts working together',
+    'أربعة أجزاء تعمل معًا',
   );
   static const xpKicker = Tx('one step at a time', 'خطوة بخطوة');
   static const xpTitle = Tx('The whole journey', 'الرحلة كاملة');
@@ -387,6 +455,89 @@ const projects = <Project>[
     ),
     stack: ['Flutter', 'BLoC / Cubit', 'Clean Architecture', 'Dio'],
     links: [(Ui.readCode, '${Links.github}/exam_app')],
+  ),
+];
+
+/// The job that JOBY has before the visitor starts.
+const firstOnline = Tx('Accountant', 'محاسب/ة');
+
+const jobNotes = <JobNote>[
+  JobNote(
+    real: true,
+    title: Tx('Flutter Developer', 'مطوّر/ة Flutter'),
+    place: Tx('Cairo · on site', 'القاهرة · من المكتب'),
+    sign: Tx('the company confirmed it', 'الشركة أكدتها'),
+    onPublish: Tx('It’s live!', 'نُشرت!'),
+    onThrow: Tx('Wait, that one is real.', 'لحظة، هذه حقيقية.'),
+  ),
+  JobNote(
+    real: false,
+    title: Tx('Work from home!!!', 'شغل من البيت!!!'),
+    place: Tx('Huge salary, no skills', 'مرتب خيالي بلا خبرة'),
+    sign: Tx('pay a small fee first', 'ادفع رسومًا أولًا'),
+    onPublish: Tx(
+      'No way. Real jobs don’t ask you to pay.',
+      'مستحيل. الوظيفة الحقيقية لا تطلب الدفع.',
+    ),
+    onThrow: Tx(
+      'Right. Real jobs don’t ask you to pay.',
+      'صح. الوظيفة الحقيقية لا تطلب الدفع.',
+    ),
+  ),
+  JobNote(
+    real: false,
+    title: Tx('Data Analyst', 'محلل/ة بيانات'),
+    place: Tx('Remote', 'عن بُعد'),
+    sign: Tx('closed yesterday', 'أُغلق التقديم أمس'),
+    onPublish: Tx('Too late, it closed yesterday.', 'فات الأوان، أُغلقت أمس.'),
+    onThrow: Tx('Good eye. It closed yesterday.', 'عين خبيرة. أُغلقت أمس.'),
+  ),
+  JobNote(
+    real: true,
+    title: Tx('UI Designer', 'مصمم/ة واجهات'),
+    place: Tx('Alexandria · hybrid', 'الإسكندرية · هجين'),
+    sign: Tx('the Apply link works', 'رابط التقديم يعمل'),
+    onPublish: Tx('It’s live!', 'نُشرت!'),
+    onThrow: Tx('Wait, that one is real.', 'لحظة، هذه حقيقية.'),
+  ),
+];
+
+const jobyParts = <SystemPart>[
+  SystemPart(
+    'site',
+    Tx('Website', 'الموقع'),
+    ['Next.js'],
+    Tx(
+      'So search engines can read it, and a shared link shows the job itself. In Arabic and English.',
+      'لتقرأه محركات البحث، ويعرض الرابط الوظيفة نفسها عند مشاركته. بالعربية والإنجليزية.',
+    ),
+  ),
+  SystemPart(
+    'chart',
+    Tx('Dashboard', 'لوحة التحكم'),
+    ['Flutter Web'],
+    Tx(
+      'How many people saw each job and how many pressed Apply. Feedback lands here, and every change is logged.',
+      'كم شخصًا رأى كل وظيفة وكم ضغط على التقديم. تصلني هنا الآراء، ويُسجَّل كل تغيير.',
+    ),
+  ),
+  SystemPart(
+    'database',
+    Tx('API and database', 'الـ API وقاعدة البيانات'),
+    ['Cloudflare Workers', 'D1'],
+    Tx(
+      'The only door to the data. The rules live here, so nothing gets around them.',
+      'الباب الوحيد إلى البيانات. القواعد كلها هنا، فلا شيء يلتف حولها.',
+    ),
+  ),
+  SystemPart(
+    'alarm',
+    Tx('Automation', 'الأتمتة'),
+    ['Gemini', 'Claude'],
+    Tx(
+      'Collects jobs every day, skips the ones already there, and leaves the rest to me as drafts.',
+      'تجمع الوظائف كل يوم، وتتخطى الموجود منها، وتترك لي الباقي كمسودات.',
+    ),
   ),
 ];
 
@@ -729,4 +880,15 @@ abstract final class Links {
       'https://play.google.com/store/apps/details?id=com.dataheros.jard';
   static const xperData = 'https://apps.apple.com/app/id6754386308';
   static const flowerApp = '$github/Flower-App';
+  static const joby = Tx(
+    'https://joby-web.joby-webmenna-jobyworkersdev.workers.dev/',
+    'https://joby-web.joby-webmenna-jobyworkersdev.workers.dev/ar',
+  );
+
+  /// My part of JOBY is on this branch.
+  static const jobyCode =
+      'https://github.com/Ismail-Magdy/joby/tree/feat/deployment';
+  static const jobyPost =
+      'https://www.linkedin.com/posts/menna-elwan_flutter-nextjs-cloudflare-share-7539824357527814144-zQpj/';
+  static const ismail = 'https://www.linkedin.com/in/ismailmagdy021/';
 }
